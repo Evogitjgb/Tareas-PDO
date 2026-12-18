@@ -6,9 +6,11 @@
     require_once __DIR__ . "/src/Almacen.php";
     require_once __DIR__ . "/src/AlmacenJson.php";
     require_once __DIR__ . "/src/AlmacenCsv.php";
+    require_once __DIR__ . "/src/AlmacenPdo.php";
     
-
-    $almacen = new AlmacenCsv(__DIR__ . "/tareas.csv");
+    //$almacen = new AlmacenJson(__DIR__ . "/tareas.json");
+    //$almacen = new AlmacenCsv(__DIR__ . "/tareas.csv");
+    $almacen = new AlmacenPdo("localhost", "tareas", "root", "");
     $tareas = $almacen->cargar();
     
     $hechas = 0;
